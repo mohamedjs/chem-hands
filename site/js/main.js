@@ -27,7 +27,7 @@ function measure() {
 }
 hud.onresize = measure; addEventListener('resize', measure);
 
-function setMode(m) { mode = m; world.clear(); world.history = []; lab.now = null; shown = null; hud.tray(m); hud.card(null); $('tip').hidden = false; $('tip').textContent = m === 'reactions' ? 'اختار تجربة من الشريط' : m === 'ions' ? 'اسحب أيون موجب وأيون سالب' : 'امسك ذرة من الشريط واسحبها'; measure(); }
+function setMode(m) { mode = m; world.clear(); world.history = []; lab.now = null; shown = null; hud.tray(m); hud.card(null); $('tip').hidden = false; $('tip').textContent = m === 'reactions' ? 'اختار تجربة من الشريط' : m === 'ions' ? 'اسحب أيون موجب وأيون سالب' : 'اقرص على ذرة واسحبها'; measure(); }
 function open(id) { $('tip').hidden = true; hud.tray('reactions', id); lab.open(id); hud.reaction(lab.now, 'ready'); lab.open(id); $('tray').querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'center' }); }
 function show(c) { shown = c; hud.cluster(c); }
 
@@ -83,7 +83,14 @@ hands.onfail = () => { enter(false); hud.toast('تتبع الإيد وقف. كم
 const kind = () => (mode === 'ions' ? 'ion' : 'atom');
 function pull(key, x, y) { $('tip').hidden = true; return world.spawn(kind(), key, x, y); }
 function drop(key) { const { l, t, r, b } = world.view.bounds, n = world.clusters.length; pull(key, (l + r) / 2 + ((n % 3) - 1) * world.view.unit * 4.2, t + (b - t) * (0.35 + 0.3 * (n % 2))); }
+/** Hands are less exact than fingers on glass, so they catch the closest floating item. */
+function nearest(p, reach = 50) {
+  let best = null, d = reach;
+  for (const e of document.querySelectorAll('#tray .ball')) { const r = e.getBoundingClientRect(), k = Math.hypot(r.x + r.width / 2 - p.x, r.y + r.height / 2 - p.y); if (k < d) { d = k; best = e.closest('[data-pull]'); } }
+  return best ?? document.elementFromPoint(p.x, p.y)?.closest('.exp') ?? null;
+}
 hub.on.down = (p) => {
+  if (p.source === 'hand' && !world.pick(p.x, p.y)) { const orb = nearest(p); if (orb?.dataset.pull) { world.hold(p.id, pull(orb.dataset.pull, p.x, p.y), 0, p.x, p.y); return; } }
   const el = document.elementFromPoint(p.x, p.y), hand = p.source === 'hand', item = el?.closest('[data-pull]'), tray = el?.closest('#tray');
   if (item || (hand && tray)) { pending.set(p.id, { key: item?.dataset.pull, el, x: p.x, y: p.y, last: p.x, moved: 0 }); return; }
   if (el?.closest('.ui')) { if (hand) el.closest('button, a')?.click(); return; }
@@ -96,6 +103,8 @@ hub.on.up = (p) => {
   if (g && over && g.c.kind !== 'species' && g.c.kind !== 'tool') { world.save(); world.drop(g.c); if (shown === g.c) show(null); }
 };
 function drive() {
+  const near = hub.all().filter((p) => p.source === 'hand' && !p.down).map((p) => nearest(p));
+  document.querySelectorAll('#tray .near').forEach((e) => near.includes(e) || e.classList.remove('near')); near.forEach((e) => e?.classList.add('near'));
   for (const p of hub.all()) {
     if (p.source === 'hand') hud.cursor(p);
     const w = pending.get(p.id);

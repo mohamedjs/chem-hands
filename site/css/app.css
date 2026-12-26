@@ -60,8 +60,22 @@ h1 { font-size: clamp(33px, 9.5vw, 42px); line-height: 1.2; font-weight: 800; } 
   #card { left: 16px; right: auto; width: 350px; max-height: calc(100vh - 290px); padding: 16px 18px; } #card p { font-size: 15.5px; } #dock { left: 50%; right: auto; transform: translateX(-50%); width: min(980px, calc(100vw - 24px)); }
   .two { display: block; } .structure { width: 170px; display: block; margin: 4px auto; } .orb { width: 82px; } #bar { left: 16px; right: 16px; }
 }
-/* camera on: tray at the top, card at the bottom */
-.live #dock { top: calc(max(8px, env(safe-area-inset-top)) + 52px); bottom: auto; padding-bottom: 0; } .live #dock > * { box-shadow: none; } .live #dock { filter: drop-shadow(0 6px 10px rgba(50, 35, 15, .25)); }
+/* camera on: no box. The atoms float over the picture so the hand stays in view; the card goes to the bottom. */
+#cursors { position: fixed; inset: 0; z-index: 9; pointer-events: none; overflow: hidden; }
+.live #dock { top: calc(max(8px, env(safe-area-inset-top)) + 50px); bottom: auto; padding-bottom: 0; display: flex; flex-direction: column-reverse; gap: 10px; pointer-events: none; }
+.live #dock button { pointer-events: auto; }
+.live #tray { background: none; box-shadow: none; padding: 0; }
+.live #tabs { background: none; padding: 0; gap: 7px; justify-content: center; } .live #tabs button { flex: none; min-height: 38px; padding: 3px 18px; background: rgba(26, 23, 20, .55); border-radius: 20px; } .live #tabs [aria-selected=true] { background: var(--hl); }
+.live .row em { display: none; } .live .orb small { display: inline-block; margin-top: 3px; padding: 0 7px; background: var(--card); border-radius: 5px; font-weight: 800; font-size: 11.5px; }
+.live :is(.atoms, .ions) .row { overflow: visible; flex-wrap: wrap; justify-content: center; gap: 6px 0; } .live :is(.atoms, .ions) .row > * { margin-inline: 0; }
+.live .orb { width: 72px; padding: 0; animation: float 3.6s ease-in-out infinite; } .live .orb:nth-child(even) { animation-delay: -1.8s; } .live .orb:nth-child(3n) { animation-delay: -.9s; }
+.live .ball { width: 56px; height: 56px; font-size: 20px; background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 34%), radial-gradient(circle at 50% 45%, transparent 52%, rgba(0, 0, 0, .32)), var(--c); box-shadow: 0 7px 14px rgba(0, 0, 0, .38); transition: transform .15s; } .live .ball:not(.light, .multi) { text-shadow: 0 0 3px rgba(0, 0, 0, .7), 0 1px 2px rgba(0, 0, 0, .6); }
+.live .ions .orb { width: 25%; max-width: 92px; } .live .ions .row + .row { margin-top: 6px; } .live .ions .row + .row .orb { width: 16.6%; } .live .ions .ball { width: 50px; height: 50px; font-size: 16px; }
+.live .orb.near .ball { transform: scale(1.22); box-shadow: 0 0 0 4px #3DDC74, 0 8px 16px rgba(0, 0, 0, .4); } .live .exp { box-shadow: var(--sh); } .live .exp.near { outline: 4px solid #3DDC74; outline-offset: -2px; }
+@keyframes float { 50% { transform: translateY(-7px); } }
+@media (prefers-reduced-motion: reduce) { .live .orb { animation: none; } }
 .live #card { top: auto; bottom: max(8px, env(safe-area-inset-bottom)); max-height: 30vh; }
-@media (min-width: 820px) { .live #card { bottom: 16px; max-height: calc(100vh - 260px); } }
+@media (min-width: 820px) { .live #card { bottom: 16px; max-height: calc(100vh - 260px); } .live .atoms .orb { width: 118px; } .live .atoms .ball { width: 72px; height: 72px; font-size: 25px; } .live .ions .row { flex-wrap: nowrap; } .live .ions .row .orb, .live .ions .row + .row .orb { width: 92px; } }
 @media (max-height: 700px) and (max-width: 819px) { #card { max-height: 33vh; padding: 8px 12px; } .structure { width: 92px; } .ions .ball { width: 38px; height: 38px; } }
+/* the atoms sit on a shallow arc, a little lower, so a pinching hand stays inside the picture */
+.live .atoms .row { padding: 12px 0 34px; } .live .atoms .orb { translate: 0 10px; } .live .atoms .orb:nth-child(3) { translate: 0 0; } .live .atoms .orb:is(:first-child, :last-child) { translate: 0 34px; }

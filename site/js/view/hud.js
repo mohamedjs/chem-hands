@@ -91,7 +91,7 @@ export class Hud {
     for (; n < this.chips.length; n++) this.chips[n].hidden = true;
   }
   cursor(p) {
-    let e = this.cursors.get(p.id); if (!e) { e = $('labels').appendChild(Object.assign(document.createElement('div'), { className: 'cursor' })); this.cursors.set(p.id, e); }
+    let e = this.cursors.get(p.id); if (!e) { e = $('cursors').appendChild(Object.assign(document.createElement('div'), { className: 'cursor' })); this.cursors.set(p.id, e); }
     e.classList.toggle('down', p.down); e.style.transform = `translate(${p.x}px, ${p.y}px)`; e.seen = true;
   }
   sweepCursors() { for (const [id, e] of this.cursors) { if (!e.seen) { e.remove(); this.cursors.delete(id); } e.seen = false; } }
