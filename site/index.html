@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>معمل كيميا بإيدك</title>
+<meta name="description" content="افتح الكاميرا، امسك الذرات والأيونات بصباعينك، وركّب المركبات وشوف معادلاتها.">
+<meta property="og:title" content="معمل كيميا بإيدك">
+<meta property="og:description" content="امسك الذرات بصباعينك وركّب المركبات.">
+<meta name="theme-color" content="#F3EEE4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 20 21 11' stroke='%231A1714' stroke-width='4'/%3E%3Ccircle cx='10' cy='20' r='8' fill='%23E2572B'/%3E%3Ccircle cx='23' cy='10' r='6' fill='%23FFD84D'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+</head>
+<body>
+<video id="cam" playsinline muted autoplay></video>
+<canvas id="gl"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<p id="tip"></p>
+
+<nav id="bar" class="ui">
+  <button data-act="home">الرئيسية</button>
+  <span></span>
+  <button id="flip" data-act="flip">اقلب الكاميرا</button>
+  <button id="undo" data-act="undo">ارجع</button>
+  <button id="clear" data-act="clear">امسح</button>
+</nav>
+<section id="card" class="ui" aria-live="polite" hidden></section>
+<p id="toast" role="status" hidden></p>
+<div id="dock" class="ui">
+  <div id="tray"></div>
+  <div id="tabs" role="tablist">
+    <button role="tab" data-act="mode" data-id="atoms">ذرات</button>
+    <button role="tab" data-act="mode" data-id="ions">أيونات</button>
+    <button role="tab" data-act="mode" data-id="reactions">تفاعلات</button>
+  </div>
+</div>
+
+<main id="start" class="ui">
+  <div class="sheet">
+    <span class="tape"></span>
+    <span class="tag">لإعدادي</span>
+    <h1>معمل كيميا <mark>بإيدك</mark></h1>
+    <p class="lead">امسك الذرات بصباعينك وركّب المركبات</p>
+    <ol class="steps">
+      <li><svg viewBox="0 0 80 60"><circle class="a" cx="40" cy="33" r="13"/><path d="M14 8c6 10 9 15 14 20M66 8c-6 10-9 15-14 20"/></svg>امسك</li>
+      <li><svg viewBox="0 0 80 60"><circle class="a" cx="20" cy="32" r="13"/><circle class="b" cx="62" cy="32" r="10"/><path stroke-dasharray="4 5" d="M35 32h15"/></svg>قرّب</li>
+      <li><svg viewBox="0 0 80 60"><path class="t" d="M20 32h42"/><circle class="a" cx="17" cy="32" r="12"/><circle class="b" cx="64" cy="32" r="9"/><path d="M12 9H3m4-4L3 9l4 4M68 9h9m-4-4 4 4-4 4"/></svg>شد</li>
+    </ol>
+    <p id="problem" hidden></p>
+    <button id="open" class="main" data-act="camera">افتح الكاميرا</button>
+    <button data-act="touch">جرّب باللمس</button>
+    <p class="private">الفيديو بيفضل على جهازك ومش بيتبعت لأي حد.</p>
+  </div>
+</main>
+<noscript>الصفحة محتاجة JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

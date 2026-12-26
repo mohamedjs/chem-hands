@@ -1,0 +1,15 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { World } from '../site/js/lab/world.js'; import { ReactionLab, Balance, arrowsOf } from '../site/js/lab/reactions.js';
+import { REACTIONS, IONS } from '../site/js/chem/data.js'; import { countAtoms, parseEquation } from '../site/js/chem/rules.js'; import { ionShape, substanceShape } from '../site/js/lab/shapes.js';
+const tally = (a) => a.reduce((o, x) => ((o[x] = (o[x] ?? 0) + 1), o), {});
+const lab = () => new ReactionLab(new World({ unit: 26, bounds: { l: 0, t: 100, r: 390, b: 600 } }));
+test('drawn ions have the atoms in their formula', () => { for (const k of Object.keys(IONS)) assert.deepEqual(tally(ionShape(k).atoms), countAtoms(IONS[k].formula), k); });
+test('every reaction keeps every atom and ends with the right products', () => { for (const r of REACTIONS.filter((x) => !x.none)) { const L = lab(); L.open(r.id); const ids = L.world.clusters.filter((c) => c.f).flatMap((c) => c.parts.map((p) => p.id)).sort();
+  const [A, B] = L.now.trigger === 'heat' ? [L.world.clusters.find((c) => c.kind === 'tool'), L.world.clusters.find((c) => c.f)] : [L.world.clusters[0], L.world.clusters.find((c) => c.f !== L.world.clusters[0].f)];
+  L.touch(A, B); assert.equal(L.state, 'done'); assert.equal(L.left, 0, r.id); assert.deepEqual(L.world.clusters.flatMap((c) => c.parts.map((p) => p.id)).sort(), ids);
+  assert.deepEqual(tally(L.world.clusters.map((c) => c.f)), Object.fromEntries(parseEquation(r.eq).right.map((x) => [x.f, x.n])));
+  for (const c of L.world.clusters) assert.deepEqual(tally(c.parts.map((p) => p.key)), countAtoms(c.f)); } });
+test('copper and acid do nothing', () => { const L = lab(); let none = 0; L.on.none = () => none++; L.open('cuhcl'); L.touch(...L.world.clusters); assert.equal(none, 1); assert.equal(L.world.clusters.length, 2); });
+test('balance game', () => { const b = new Balance('2 Mg + O2 -> 2 MgO'); assert.equal(b.status(), 'open'); b.change('left', 0, 1); b.change('right', 0, 1); assert.equal(b.status(), 'done'); b.change('left', 0, 2); b.change('left', 1, 1); b.change('right', 0, 2); assert.equal(b.status(), 'reduce'); });
+test('arrows', () => { const a = (id) => arrowsOf(REACTIONS.find((r) => r.id === id)); assert.equal(a('cuco3').CO2, '↑'); assert.equal(a('ch4').CO2, ''); assert.equal(a('agno3').AgCl, '↓'); });
+test('shapes match formulas', () => { for (const r of REACTIONS.filter((x) => !x.none)) for (const { f } of [...parseEquation(r.eq).left, ...parseEquation(r.eq).right]) assert.deepEqual(tally(substanceShape(f).atoms), countAtoms(f), f); });

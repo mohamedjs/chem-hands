@@ -1,0 +1,67 @@
+@font-face { font-family: "Ink"; src: url(../fonts/tajawal-arabic-500-normal.woff2) format("woff2"); font-weight: 400 600; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Ink"; src: url(../fonts/tajawal-arabic-800-normal.woff2) format("woff2"); font-weight: 700 900; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Ink"; src: url(../fonts/inter-latin-400-normal.woff2) format("woff2"); font-weight: 400 600; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Ink"; src: url(../fonts/inter-latin-800-normal.woff2) format("woff2"); font-weight: 700 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Hand"; src: url(../fonts/marhey-arabic.woff2) format("woff2"); font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Hand"; src: url(../fonts/caveat-latin.woff2) format("woff2"); font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
+:root { --paper: #F3EEE4; --dot: rgba(26, 23, 20, .12); --card: #FFFDF8; --ink: #1A1714; --mute: #6B6358; --line: #DCD3C2; --marker: #E2572B; --hl: #FFD84D; --note: #FFF1BF; --good: #2F8F5B; --sh: 0 8px 22px rgba(50, 35, 15, .22); color-scheme: light; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { position: fixed; inset: 0; color: var(--ink); background: var(--paper) radial-gradient(var(--dot) 1.1px, transparent 1.4px) 0 0 / 32px 32px; font: 500 16px/1.55 "Ink", system-ui, "Noto Sans Arabic", sans-serif; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; background: var(--card); border: 1.5px solid var(--ink); border-radius: 10px; padding: 7px 14px; min-height: 44px; cursor: pointer; touch-action: manipulation; }
+button.main { background: var(--marker); border-color: var(--marker); color: #fff; font-weight: 800; }
+button:active { transform: translateY(1px); }
+button:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; }
+#cam, #gl, #labels { position: fixed; inset: 0; width: 100%; height: 100%; }
+#cam { object-fit: cover; display: none; } #cam.mirror { transform: scaleX(-1); } .live #cam { display: block; }
+#gl { touch-action: none; } #labels { pointer-events: none; overflow: hidden; }
+body:not(.lab) :is(#gl, #labels, #bar, #card, #dock, #tip, #toast) { visibility: hidden; }
+
+.fx, .eq, .term { unicode-bidi: isolate; font-family: "Ink", Inter, sans-serif; }
+.fx, .term { white-space: nowrap; }
+sub, sup { font-size: .68em; line-height: 0; }
+.chip { position: absolute; top: 0; left: 0; display: flex; gap: 6px; align-items: center; white-space: nowrap; padding: 2px 10px; background: var(--card); border-radius: 6px; box-shadow: var(--sh); font-size: 14px; font-weight: 800; }
+.chip > span:not(.fx) { font-weight: 500; } .chip .sw { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--ink); }
+.cursor { position: absolute; top: -17px; left: -17px; width: 34px; height: 34px; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .45); }
+.cursor::after { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); opacity: 0; } .cursor.down::after { opacity: 1; } .cursor.down { border-color: #3DDC74; }
+#tip { position: fixed; top: 44%; left: 50%; transform: translateX(-50%) rotate(-2deg); background: var(--hl); padding: 12px 20px; box-shadow: var(--sh); font: 400 21px/1.4 "Hand", "Ink", sans-serif; pointer-events: none; white-space: nowrap; }
+#toast { position: fixed; left: 50%; transform: translateX(-50%); width: max-content; max-width: min(92vw, 420px); background: var(--note); border-inline-start: 5px solid var(--marker); padding: 10px 16px; box-shadow: var(--sh); font-weight: 500; pointer-events: none; }
+
+#bar { position: fixed; top: max(8px, env(safe-area-inset-top)); left: 8px; right: 8px; display: flex; gap: 7px; } #bar span { flex: 1; } #bar button { padding: 4px 12px; font-size: 14px; box-shadow: var(--sh); } body:not(.live) #flip { display: none; }
+#card { position: fixed; top: calc(max(8px, env(safe-area-inset-top)) + 52px); left: 8px; right: 8px; max-height: 36vh; overflow: auto; background: var(--card); border-radius: 6px; box-shadow: var(--sh); padding: 11px 14px; touch-action: pan-y; }
+#card h2 { font-size: 18px; line-height: 1.35; font-weight: 800; } #card p { font-size: 14px; color: #3d372f; } #card small { color: var(--mute); font-size: 12.5px; }
+#card header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px; } #card header strong { font-size: 27px; font-weight: 800; line-height: 1.2; background: linear-gradient(transparent 58%, var(--hl) 58% 94%, transparent 94%); padding: 0 5px; } #card .fact { font: 400 15px/1.4 "Hand", "Ink"; color: var(--marker); }
+.two { display: flex; gap: 10px; align-items: center; } .two > div { flex: 1; min-width: 0; } .structure { width: 118px; flex: none; } .structure line { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; } .structure text { font: 800 21px "Ink", Inter; text-anchor: middle; fill: var(--ink); direction: ltr; }
+.eq { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; font-size: 20px; line-height: 1.5; font-weight: 800; } .eq i { font-style: normal; color: var(--mute); font-weight: 500; } .term b { color: var(--marker); margin-right: 2px; }
+.need { list-style: none; padding: 0; } .need li { display: flex; justify-content: space-between; gap: 10px; border-top: 1px dashed var(--line); padding: 3px 0; font-size: 15px; } .need li span:first-child { font-weight: 800; } .need .fx { font-weight: 800; }
+.scale { display: flex; justify-content: space-between; align-items: center; background: var(--note); border-radius: 4px; padding: 2px 10px; margin: 3px 0; font-size: 18px; } .scale.ok { background: #DDF1E3; } .scale.ok b:last-child { color: var(--good); }
+.strip { margin-top: 5px; } .strip div { display: flex; gap: 3px; } .strip span { flex: 1; text-align: center; font-size: 13.5px; font-weight: 800; border: 1px solid var(--line); border-radius: 4px; } .strip .on { background: var(--hl); border-color: var(--ink); }
+#card .safety { color: #A32A14; font-weight: 800; } .btns { display: flex; gap: 8px; margin-top: 8px; } .btns button { font-size: 15px; } .btns .main { flex: 1; }
+.game { justify-content: center; } .coef { display: inline-flex; flex-direction: column; align-items: center; } .coef button { padding: 0; width: 48px; min-height: 40px; font-size: 21px; font-weight: 800; line-height: 1; } .game.done .term b { color: var(--good); }
+.tally { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-top: 7px; } .tally span { border: 1px solid var(--line); border-radius: 4px; padding: 0 9px; font-size: 15px; } .tally .ok { background: #DDF1E3; border-color: var(--good); }
+
+#dock { position: fixed; left: 0; right: 0; bottom: 0; padding: 0 8px max(8px, env(safe-area-inset-bottom)); }
+#tray { background: var(--card); border-radius: 8px 8px 0 0; box-shadow: var(--sh); padding: 6px; }
+.row { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; } .row > :first-child { margin-inline-start: auto; } .row > :last-child { margin-inline-end: auto; } .row em { flex: none; align-self: center; font: 400 15px "Hand", "Ink"; color: var(--marker); width: 44px; }
+.orb { flex: none; width: 66px; padding: 3px 0 0; border: 0; background: none; text-align: center; touch-action: pan-x; } .orb small { display: block; font-size: 12px; line-height: 1.4; white-space: nowrap; }
+.ball { display: grid; place-items: center; width: 48px; height: 48px; margin: auto; border-radius: 50%; background: var(--c); color: #fff; font: 800 18px "Ink", Inter; box-shadow: inset 0 0 0 1.5px rgba(26, 23, 20, .25), 0 3px 6px rgba(50, 35, 15, .25); } .ball.light, .ball.multi { color: var(--ink); } .ions .ball { width: 44px; height: 44px; font-size: 14.5px; }
+.exp { flex: none; text-align: right; padding: 5px 12px; border-color: var(--line); touch-action: pan-x; } .exp small { color: var(--mute); font-size: 12.5px; } .exp .eq { font-size: 17px; flex-wrap: nowrap; justify-content: flex-end; } .exp.on { background: var(--note); border-color: var(--ink); }
+#tabs { display: flex; background: var(--ink); border-radius: 0 0 8px 8px; padding: 4px; gap: 4px; } #tabs button { flex: 1; border: 0; background: none; color: var(--paper); font-weight: 800; border-radius: 6px; } #tabs [aria-selected=true] { background: var(--hl); color: var(--ink); }
+
+#start { position: fixed; inset: 0; overflow: auto; display: grid; place-items: center; padding: 28px 16px; }
+.sheet { position: relative; width: min(440px, 100%); background: var(--card); box-shadow: 0 18px 40px rgba(70, 50, 25, .2); padding: 34px 26px 22px; text-align: center; display: grid; gap: 12px; }
+.tape { position: absolute; top: -13px; left: 50%; width: 110px; height: 27px; margin-left: -55px; background: rgba(255, 216, 77, .72); transform: rotate(-2deg); } .tag { justify-self: center; font: 400 17px "Hand", "Ink"; color: var(--marker); }
+h1 { font-size: clamp(33px, 9.5vw, 42px); line-height: 1.2; font-weight: 800; } h1 mark { color: inherit; background: linear-gradient(transparent 55%, var(--hl) 55% 93%, transparent 93%); } .lead { font-size: 18px; }
+.steps { list-style: none; padding: 6px 0; display: flex; justify-content: space-around; font: 400 19px "Hand", "Ink"; } .steps svg { display: block; width: 84px; fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; } .steps .a { fill: var(--marker); } .steps .b { fill: var(--hl); } .steps .t { stroke: var(--marker); stroke-width: 5; }
+.sheet button { min-height: 52px; font-size: 18px; } #problem { background: var(--note); border-inline-start: 5px solid var(--marker); padding: 9px 12px; text-align: start; font-size: 15px; } .private { font-size: 14px; color: var(--mute); }
+
+@media (min-width: 820px) {
+  #card { left: 16px; right: auto; width: 350px; max-height: calc(100vh - 290px); padding: 16px 18px; } #card p { font-size: 15.5px; } #dock { left: 50%; right: auto; transform: translateX(-50%); width: min(980px, calc(100vw - 24px)); }
+  .two { display: block; } .structure { width: 170px; display: block; margin: 4px auto; } .orb { width: 82px; } #bar { left: 16px; right: 16px; }
+}
+/* camera on: tray at the top, card at the bottom */
+.live #dock { top: calc(max(8px, env(safe-area-inset-top)) + 52px); bottom: auto; padding-bottom: 0; } .live #dock > * { box-shadow: none; } .live #dock { filter: drop-shadow(0 6px 10px rgba(50, 35, 15, .25)); }
+.live #card { top: auto; bottom: max(8px, env(safe-area-inset-bottom)); max-height: 30vh; }
+@media (min-width: 820px) { .live #card { bottom: 16px; max-height: calc(100vh - 260px); } }
+@media (max-height: 700px) and (max-width: 819px) { #card { max-height: 33vh; padding: 8px 12px; } .structure { width: 92px; } .ions .ball { width: 38px; height: 38px; } }
